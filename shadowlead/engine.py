@@ -32,7 +32,7 @@ from shadowlead.auditors.scoring import score
 from shadowlead.auditors.site_audit import audit
 from shadowlead.collectors.base import Collector
 from shadowlead.config import Settings
-from shadowlead.export import export_xlsx
+from shadowlead.export import ExportError, export_xlsx
 from shadowlead.models import Lead, Result
 
 
@@ -56,14 +56,20 @@ class Engine:
 
     async def run(
         self, niche: str, city: str, limit: int, out: str | None
-    ) -> list[Result]:
+    ) -> tuple[list[Result], str | None]:
+        """Run the full pipeline.
+
+        Returns ``(results, exported_path)``. ``exported_path`` is ``None`` when
+        no export was requested. A failed export never aborts the run: the
+        results are still printed and a friendly warning is shown.
+        """
         self.console.print("[bold #00e5ff][+] Сбор лидов...[/]")
         leads = await self._collect(niche, city, limit)
         self.console.print(f"[#00ff9d]Найдено лидов:[/] {len(leads)}")
 
         if not leads:
             self.console.print("[#ffb300]Не найдено ни одного лида — экспорт пропущен.[/]")
-            return []
+            return [], None
 
         results: list[Result] = []
         semaphore = asyncio.Semaphore(self.settings.workers)
@@ -100,8 +106,20 @@ class Engine:
         # Stable ordering: most vulnerable first, then by name.
         results.sort(key=lambda r: (-r.score.value, r.lead.name.lower()))
 
+        exported: str | None = None
         if out:
-            path = export_xlsx(results, out)
-            self.console.print(f"[#00ff9d]Экспорт готов:[/] {path}")
+            try:
+                exported = export_xlsx(results, out)
+            except ExportError as exc:
+                # Не роняем весь прогон из-за недоступной папки/занятого файла.
+                self.console.print(f"[#ffb300][!] XLSX не сохранён:[/] {exc}")
+                self.console.print(
+                    "[#ffb300]    Результаты ниже. Укажите доступную папку: "
+                    '--out "./leads.xlsx" или SHADOWLEAD_OUT_DIR=<папка>[/]'
+                )
+            except Exception as exc:  # noqa: BLE001 - экспорт не должен ломать прогон
+                self.console.print(
+                    f"[#ffb300][!] XLSX не сохранён ({type(exc).__name__}): {exc}[/]"
+                )
 
-        return results
+        return results, exported
