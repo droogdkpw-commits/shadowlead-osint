@@ -1,0 +1,82 @@
+[
+  {
+    "name": "СтройКомплект",
+    "city": "Москва",
+    "niche": "Строительство",
+    "site": "http://stroykomplekt-msk.example.com",
+    "phone": "+7 495 120-45-67",
+    "extra": {"source": "demo", "employees": 12}
+  },
+  {
+    "name": "БетонГрад",
+    "city": "Москва",
+    "niche": "Строительство",
+    "site": "http://betongrad.example.com",
+    "phone": "+7 495 231-09-88",
+    "extra": {"source": "demo", "employees": 8}
+  },
+  {
+    "name": "Ремонт Квартир Под Ключ",
+    "city": "Москва",
+    "niche": "Строительство",
+    "site": "http://remont-pod-klyuch.example.com",
+    "phone": "+7 926 555-14-20",
+    "extra": {"source": "demo", "employees": 5}
+  },
+  {
+    "name": "АвтоСервис №1",
+    "city": "Москва",
+    "niche": "Автосервис",
+    "site": "http://autoservice1.example.com",
+    "phone": "+7 495 640-77-11",
+    "extra": {"source": "demo", "employees": 15}
+  },
+  {
+    "name": "Шиномонтаж на Дмитровке",
+    "city": "Москва",
+    "niche": "Автосервис",
+    "site": "http://shinomontazh-dmitrovka.example.com",
+    "phone": "+7 916 302-90-45",
+    "extra": {"source": "demo", "employees": 3}
+  },
+  {
+    "name": "Клиника Здоровье+",
+    "city": "Москва",
+    "niche": "Медицина",
+    "site": "https://clinica-zdorovie.example.com",
+    "phone": "+7 495 780-33-21",
+    "extra": {"source": "demo", "employees": 22}
+  },
+  {
+    "name": "Стоматология ДентаЛюкс",
+    "city": "Санкт-Петербург",
+    "niche": "Медицина",
+    "site": "http://dentalux-spb.example.com",
+    "phone": "+7 812 445-66-70",
+    "extra": {"source": "demo", "employees": 9}
+  },
+  {
+    "name": "Мебель Профи",
+    "city": "Москва",
+    "niche": "Мебель",
+    "site": "http://mebel-profi.example.com",
+    "phone": "+7 495 980-50-15",
+    "extra": {"source": "demo", "employees": 18}
+  },
+  {
+    "name": "Кухни на Заказ",
+    "city": "Казань",
+    "niche": "Мебель",
+    "site": "http://kuhni-kazan.example.com",
+    "phone": "+7 843 210-44-90",
+    "extra": {"source": "demo", "employees": 6}
+  },
+  {
+    "name": "АвтоЗапчасти 24",
+    "city": "Екатеринбург",
+    "niche": "Автосервис",
+    "site": "http://avtozapchasti24.example.com",
+    "phone": "+7 343 300-12-34",
+    "extra": {"source": "demo", "employees": 11}
+  }
+]

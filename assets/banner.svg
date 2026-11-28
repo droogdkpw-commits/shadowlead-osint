@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" font-family="'Consolas','Courier New',monospace" role="img" aria-label="ShadowLead-OSINT banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#030305"/>
+      <stop offset="0.55" stop-color="#04060a"/>
+      <stop offset="1" stop-color="#030305"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#00e5ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#00ff9d" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#00ff9d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00ff9d"/>
+      <stop offset="1" stop-color="#00e5ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="300" fill="url(#bgGrad)"/>
+  <rect width="1200" height="300" fill="url(#grid)"/>
+  <rect x="330" y="40" width="540" height="220" fill="url(#glow)"/>
+
+  <!-- Matrix-style terminal glyphs -->
+  <g fill="#00ff9d" fill-opacity="0.30" font-size="13">
+    <text x="24" y="38">0x7F A1</text>
+    <text x="90" y="88">$ ./shadowlead --demo</text>
+    <text x="40" y="252">&gt; audit... score... export</text>
+    <text x="250" y="30">stdout</text>
+    <text x="1040" y="52">[ OK ]</text>
+    <text x="1080" y="120">0 1 0 1 1 0</text>
+    <text x="480" y="278">aiohttp</text>
+  </g>
+  <g fill="#00e5ff" fill-opacity="0.22" font-size="12">
+    <text x="600" y="36">async / await</text>
+    <text x="1120" y="272">exit 0</text>
+    <text x="80" y="150">semaphore</text>
+    <text x="1060" y="222">rich</text>
+    <text x="300" y="278">openpyxl</text>
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="122" text-anchor="middle" font-size="52" font-weight="bold" fill="url(#titleGrad)" letter-spacing="3">ShadowLead-OSINT</text>
+  <!-- Subtitle -->
+  <text x="600" y="166" text-anchor="middle" font-size="19" fill="#00e5ff" letter-spacing="5">ASYNC CLIENT-HUNTING &amp; SITE-AUDIT COMBINE</text>
+  <!-- Rule -->
+  <line x1="420" y1="186" x2="780" y2="186" stroke="#ff2ec4" stroke-width="2"/>
+  <!-- Wordmark -->
+  <text x="600" y="222" text-anchor="middle" font-size="17" fill="#ff2ec4" letter-spacing="8">DROOG.DIGITAL</text>
+</svg>

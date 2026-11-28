@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadowlead-osint"
+version = "1.0.0"
+description = "Async client-hunting & site-audit combine — DROOG.DIGITAL OS"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "DROOG.DIGITAL" }]
+keywords = ["osint", "asyncio", "aiohttp", "lead-generation", "site-audit", "scoring"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Framework :: AsyncIO",
+]
+dependencies = [
+    "aiohttp>=3.9",
+    "rich>=13.0",
+    "openpyxl>=3.1",
+    "tenacity>=8.2",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+shadowlead = "shadowlead.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["shadowlead*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
