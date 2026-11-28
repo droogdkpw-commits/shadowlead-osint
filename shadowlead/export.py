@@ -12,6 +12,7 @@ that actually worked.  Only if *every* location is unwritable does it raise
 from __future__ import annotations
 
 import os
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -155,7 +156,15 @@ def _candidate_paths(path: str | Path) -> list[Path]:
     if tmp is not None:
         raw += [tmp / name, tmp / "DROOG_TOOLS" / name, _unique(tmp / "DROOG_TOOLS" / name)]
 
-    # 6. домашний каталог
+    # 6. рядом с Python-окружением (venv). В песочницах/ограниченных средах это
+    #    часто единственная папка с записью; путь печатается пользователю.
+    try:
+        env_out = Path(sys.prefix).parent / "DROOG_OUT"
+        raw += [env_out / name, _unique(env_out / name)]
+    except Exception:  # noqa: BLE001
+        pass
+
+    # 7. домашний каталог
     raw += [home / "DROOG_TOOLS" / name, _unique(home / "DROOG_TOOLS" / name)]
 
     seen: set[str] = set()
