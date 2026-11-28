@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import sys
+from pathlib import Path
 from typing import Sequence
 
 from rich.console import Console
@@ -16,6 +17,7 @@ from shadowlead import __version__
 from shadowlead.collectors.demo import DemoCollector
 from shadowlead.collectors.yandex_maps import YandexMapsCollector
 from shadowlead.config import BRAND, EMAIL, PORTFOLIO_URL, TELEGRAM, TELEGRAM_URL, load_settings
+from shadowlead.export import intended_path
 from shadowlead.engine import Engine
 from shadowlead.models import Result
 
@@ -50,7 +52,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("niche", nargs="?", default="", help="Ниша бизнеса, напр. «строительство»")
     parser.add_argument("city", nargs="?", default="", help="Город, напр. «Москва»")
     parser.add_argument("--limit", type=int, default=20, help="Максимум лидов (по умолчанию 20)")
-    parser.add_argument("--out", default="leads.xlsx", help="Путь к .xlsx (по умолчанию leads.xlsx)")
+    parser.add_argument(
+        "-o",
+        "-out",
+        "--out",
+        dest="out",
+        default="leads.xlsx",
+        help="Путь к .xlsx (по умолчанию leads.xlsx). Если папка недоступна "
+        "или файл занят — сохраняется в резервное место, точный путь печатается.",
+    )
     parser.add_argument("--demo", action="store_true", help="Офлайн-демо-источник (по умолчанию)")
     parser.add_argument(
         "--collector",
@@ -89,6 +99,13 @@ def _score_style(value: int) -> str:
     if value >= 40:
         return "bold #ffb300"
     return "bold #ff3355"
+
+
+def _same_path(a: Path, b: Path) -> bool:
+    try:
+        return a.resolve() == b.resolve()
+    except OSError:
+        return str(a) == str(b)
 
 
 def _render_results(console: Console, results: list[Result], out: str | None) -> None:
@@ -135,7 +152,7 @@ def _render_results(console: Console, results: list[Result], out: str | None) ->
         f"Лидов: [bold #00ff9d]{len(results)}[/]  |  "
         f"Горячих: [bold #00ff9d]{hot}[/]  |  "
         f"Средняя уязвимость: [bold #ffb300]{avg:.1f}[/]/100\n"
-        + (f"Файл: [bold #00ff9d]{out}[/]" if out else "Экспорт: не запрошен"),
+        + (f"Файл: [bold #00ff9d]{out}[/]" if out else "Экспорт: не сохранён"),
         title="Сводка",
         border_style="#ff2ec4",
     )
@@ -150,10 +167,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     _print_banner(console)
     settings = load_settings(workers=args.workers)
 
+    exported: str | None = None
     try:
         collector = _make_collector(args, settings)
         engine = Engine(collector, settings, console)
-        results = asyncio.run(engine.run(args.niche, args.city, args.limit, args.out))
+        results, exported = asyncio.run(
+            engine.run(args.niche, args.city, args.limit, args.out)
+        )
     except KeyboardInterrupt:
         console.print("[#ff3355]Прервано пользователем.[/]")
         return 130
@@ -161,9 +181,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         console.print(f"[#ff3355]Ошибка: {exc}[/]")
         return 1
 
-    _render_results(console, results, args.out)
-    if args.out and results:
-        console.print(f"[#00ff9d][OK] Готово:[/] {args.out}")
+    _render_results(console, results, exported)
+    if results:
+        if exported:
+            if _same_path(intended_path(args.out), Path(exported)):
+                console.print(f"[#00ff9d][OK] Готово:[/] {exported}")
+            else:
+                console.print(
+                    f"[#ffb300][!] Исходный путь был недоступен — "
+                    f"файл сохранён в:[/] [#00ff9d]{exported}[/]"
+                )
+        else:
+            console.print(
+                "[#ffb300][!] Файл не сохранён — результаты показаны выше.[/]"
+            )
     return 0
 
 
